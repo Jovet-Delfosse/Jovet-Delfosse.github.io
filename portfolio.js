@@ -1,10 +1,12 @@
 const realisationsAccordion = document.querySelector(".realisations-accordion");
 const realisationsToggle = document.querySelector(".realisations-toggle");
+const realisationsContent = document.querySelector("#realisations-content");
 
 realisationsToggle.addEventListener("click", () => {
     const isOpen = realisationsAccordion.classList.toggle("is-open");
 
     realisationsToggle.setAttribute("aria-expanded", String(isOpen));
+    realisationsContent.inert = !isOpen;
 })
 
 // Transition lors de la navigation entre les sections
@@ -56,6 +58,15 @@ function focusSection(target) {
     });
 
     return section;
+}
+
+function moveFocusToSection(section) {
+    const heading = section.querySelector("h2, h1");
+
+    if (!heading) return;
+
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
 }
 
 // réaffichez toutes les sections
@@ -153,6 +164,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
             block: "start",
            });
 
+           if (event.detail === 0) {
+               moveFocusToSection(section);
+           }
+
             if (window.location.hash !== hash) {
                 history.pushState(null, "", hash);
             }
@@ -187,6 +202,9 @@ window.addEventListener("popstate", () => {
     if (!target) {
         restoreSections();
         window.scrollTo({ top: 0, behavior: "instant" });
+        const pageTitle = document.querySelector(".header .title");
+        pageTitle.setAttribute("tabindex", "-1");
+        pageTitle.focus({ preventScroll: true });
         return;
     }
 
@@ -201,5 +219,6 @@ window.addEventListener("popstate", () => {
             behavior: "instant",
             block: "start",
         });
+        moveFocusToSection(section);
     });
 });
