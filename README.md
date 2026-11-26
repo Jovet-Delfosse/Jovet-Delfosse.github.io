@@ -3,7 +3,7 @@
 ## Présentation
 
 Portfolio personnel présentant mon parcours professionnel, mes compétences et mes réalisations.
-Ce projet s'inscrit das ma démarche de reconversion vers le développement web.
+Ce projet s'inscrit dans ma démarche de reconversion vers le développement web.
 
 ## Technologies utilisées
 
